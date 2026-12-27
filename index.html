@@ -1288,9 +1288,11 @@
       let rowsHtml = '';
 
       for (let m = 1; m <= 12; m++) {
+        const key = getMonthKey(annualYear, m);
+        const hasSavedRecord = Boolean(monthlyRecords[key]);
         const rec = getRecord(annualYear, m);
-        const smgCost = calcInterestCost(rec.smgLoan.balance, rec.smgLoan.rate);
-        const perCost = calcInterestCost(rec.personalLoan.balance, rec.personalLoan.rate);
+        const smgCost = hasSavedRecord ? calcInterestCost(rec.smgLoan.balance, rec.smgLoan.rate) : 0;
+        const perCost = hasSavedRecord ? calcInterestCost(rec.personalLoan.balance, rec.personalLoan.rate) : 0;
         const interestSum = smgCost + perCost;
         const incomeSum = rec.salary + rec.bonus;
         const expenseSum = interestSum + rec.card + rec.cash;
