@@ -293,30 +293,38 @@
 
           <!-- 개인상환 -->
           <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
               <h3 class="text-sm font-bold text-navy-900 flex items-center gap-1.5">
                 <i data-lucide="user-check" class="w-4 h-4 text-forest-800"></i>
-                2) 개인상환
+                2) 개인상환 <span class="text-[11px] font-medium text-slate-500">(연 3.69% · 월 200만원)</span>
               </h3>
+              <label class="inline-flex items-center gap-2 px-3 py-1.5 bg-white border border-emerald-900/20 rounded-xl cursor-pointer hover:bg-forest-50 transition select-none">
+                <input id="personalPaidCheck" type="checkbox" class="w-4 h-4 accent-forest-800 rounded cursor-pointer" />
+                <span class="text-xs font-bold text-forest-900">이번달 200만원 상환</span>
+              </label>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label for="personalBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재잔액</label>
-                <div class="relative">
-                  <input id="personalBalance" type="text" inputmode="numeric" class="krw-input w-full pl-3 pr-7 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-forest-800/25 focus:border-forest-800 text-right" />
-                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">원</span>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">최초원금</label>
+                <div id="personalInitialPrincipal" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl flex items-center justify-end text-slate-700">
+                  ₩200,000,000
                 </div>
               </div>
               <div>
-                <label for="personalRate" class="block text-[11px] font-semibold text-slate-500 mb-1">이자율 (%)</label>
-                <div class="relative">
-                  <input id="personalRate" type="number" step="0.01" min="0" class="w-full pl-3 pr-7 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-forest-800/25 focus:border-forest-800 text-right" />
-                  <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">%</span>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">상환한원금(누적)</label>
+                <div id="personalRepaidPrincipal" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-emerald-50 text-emerald-800 border border-emerald-200/70 rounded-xl flex items-center justify-end">
+                  ₩0
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">이번달 이자비용</label>
-                <div id="personalInterestCost" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-rose-50 text-rose-700 border border-rose-200/70 rounded-xl flex items-center justify-end">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">지불한이자(누적)</label>
+                <div id="personalPaidInterest" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-rose-50 text-rose-700 border border-rose-200/70 rounded-xl flex items-center justify-end">
+                  ₩0
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">상환필요한잔액</label>
+                <div id="personalRemainingBalance" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-navy-900 text-white border border-navy-900 rounded-xl flex items-center justify-end">
                   ₩0
                 </div>
               </div>
@@ -719,7 +727,16 @@
 
     // === 기본 초기값 (새마을금고 / 개인상환) ===
     const DEFAULT_SMG = { balance: 154490000, rate: 3.84 };
-    const DEFAULT_PERSONAL = { balance: 174459418, rate: 3.69 };
+    const DEFAULT_PERSONAL = {
+      initialPrincipal: 200000000,
+      balance: 174459418,
+      rate: 3.69,
+      totalPaid: 36000000, // 2026년 12월 상환 완료 기준 누적 지불액(원금+이자)
+      monthlyPayment: 2000000,
+      baseYear: 2026,
+      baseMonth: 12,
+      paid: false
+    };
     const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v3';
     const LEGACY_BACKUP_KEYS = ['couple_ledger_monthly_records_v2', 'couple_ledger_monthly_records_v1', 'couple_ledger_monthly_records'];
     const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin'];
@@ -933,8 +950,13 @@
           rate: rec.smgLoan?.rate !== undefined ? Number(rec.smgLoan.rate) : DEFAULT_SMG.rate,
         },
         personalLoan: {
+          initialPrincipal: rec.personalLoan?.initialPrincipal !== undefined ? Number(rec.personalLoan.initialPrincipal) : DEFAULT_PERSONAL.initialPrincipal,
           balance: rec.personalLoan?.balance !== undefined ? Number(rec.personalLoan.balance) : DEFAULT_PERSONAL.balance,
           rate: rec.personalLoan?.rate !== undefined ? Number(rec.personalLoan.rate) : DEFAULT_PERSONAL.rate,
+          totalPaid: rec.personalLoan?.totalPaid !== undefined ? Number(rec.personalLoan.totalPaid) : DEFAULT_PERSONAL.totalPaid,
+          paid: rec.personalLoan?.paid !== undefined
+            ? Boolean(rec.personalLoan.paid)
+            : (year === DEFAULT_PERSONAL.baseYear && month === DEFAULT_PERSONAL.baseMonth),
         },
         investments: {
           samsung: makeInv(inv.samsung, inv.pension),
@@ -969,9 +991,10 @@
         });
       });
 
-      ['smgRate', 'personalRate'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateLiveCalculations);
-      });
+      const smgRateInput = document.getElementById('smgRate');
+      if (smgRateInput) {
+        smgRateInput.addEventListener('input', updateLiveCalculations);
+      }
     }
 
     // === Firebase 초기화 ===
@@ -1022,30 +1045,61 @@
       }
     }
 
-    // === 데이터 저장 (Firestore + localStorage 백업) ===
-    async function saveMonthPatch(year, month, patch, toastMsg = '저장되었습니다.') {
+    // === 월별 데이터 저장 (Firestore + 로컬 백업) ===
+    async function saveMonthPatch(year, month, patch, successMsg = '저장되었습니다.') {
       const key = getMonthKey(year, month);
-      if (!monthlyRecords[key]) monthlyRecords[key] = {};
-      if (patch.investments) {
-        monthlyRecords[key].investments = {
-          ...(monthlyRecords[key].investments || {}),
-          ...patch.investments
-        };
-      } else {
-        monthlyRecords[key] = { ...monthlyRecords[key], ...patch };
-      }
+      const existing = monthlyRecords[key] || {};
+      const merged = {
+        ...existing,
+        ...patch,
+        updatedAt: new Date().toISOString()
+      };
+      monthlyRecords[key] = merged;
       saveLocalBackup();
 
       if (db && currentUser) {
         try {
           const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'monthly_ledger', key);
-          await setDoc(docRef, { ...patch, updatedAt: Date.now() }, { merge: true });
+          await setDoc(docRef, merged, { merge: true });
         } catch (err) {
-          console.error('Save error:', err);
+          console.error('Firestore save error:', err);
+          showToast('클라우드 저장 실패 (로컬에 임시 저장됨)');
+          renderCurrentView();
+          return;
         }
       }
-      showToast(toastMsg);
+      showToast(successMsg);
       renderCurrentView();
+    }
+
+    // === 개인상환 실시간 계산 헬퍼 ===
+    function computePersonalLoanStats(baseBalance, baseTotalPaid, isChecked, rate, initialPrincipal, isBaseMonth = false) {
+      const monthInterest = calcInterestCost(baseBalance, rate);
+      if (isBaseMonth) {
+        // 2026년 12월은 이미 200만원 상환 완료된 상태가 기본값(누적 3,600만원, 잔액 174,459,418원)
+        const remainingBalance = isChecked
+          ? baseBalance
+          : Math.min(initialPrincipal, baseBalance + Math.max(0, DEFAULT_PERSONAL.monthlyPayment - monthInterest));
+        const totalPaid = isChecked ? baseTotalPaid : Math.max(0, baseTotalPaid - DEFAULT_PERSONAL.monthlyPayment);
+        const repaidPrincipal = Math.max(0, initialPrincipal - remainingBalance);
+        const paidInterest = Math.max(0, totalPaid - repaidPrincipal);
+        return { initialPrincipal, repaidPrincipal, paidInterest, remainingBalance, totalPaid, monthInterest };
+      }
+      if (isChecked) {
+        // 200만원 지불 시: 이자 먼저 차감, 나머지 원금 상환
+        const principalPaidThisMonth = Math.max(0, DEFAULT_PERSONAL.monthlyPayment - monthInterest);
+        const remainingBalance = Math.max(0, baseBalance - principalPaidThisMonth);
+        const totalPaid = baseTotalPaid + DEFAULT_PERSONAL.monthlyPayment;
+        const repaidPrincipal = Math.max(0, initialPrincipal - remainingBalance);
+        const paidInterest = Math.max(0, totalPaid - repaidPrincipal);
+        return { initialPrincipal, repaidPrincipal, paidInterest, remainingBalance, totalPaid, monthInterest };
+      } else {
+        const remainingBalance = baseBalance;
+        const totalPaid = baseTotalPaid;
+        const repaidPrincipal = Math.max(0, initialPrincipal - remainingBalance);
+        const paidInterest = Math.max(0, totalPaid - repaidPrincipal);
+        return { initialPrincipal, repaidPrincipal, paidInterest, remainingBalance, totalPaid, monthInterest };
+      }
     }
 
     // === 실시간 계산 업데이트 ===
@@ -1056,17 +1110,29 @@
       const totalIncome = salary + bonus;
       document.getElementById('incomeTotalLabel').textContent = formatWon(totalIncome);
 
-      // 2. 대출 이자
+      // 2. 대출 이자 (새마을금고)
       const smgBal = parseNum(document.getElementById('smgBalance').value);
       const smgRate = parseFloat(document.getElementById('smgRate').value) || 0;
       const smgCost = calcInterestCost(smgBal, smgRate);
 
-      const perBal = parseNum(document.getElementById('personalBalance').value);
-      const perRate = parseFloat(document.getElementById('personalRate').value) || 0;
-      const perCost = calcInterestCost(perBal, perRate);
+      // 개인상환 (최초원금, 상환한원금, 지불한이자, 상환필요한잔액)
+      const rec = getRecord(currentYear, currentMonth);
+      const isBaseMonth = (currentYear === DEFAULT_PERSONAL.baseYear && currentMonth === DEFAULT_PERSONAL.baseMonth);
+      const pStats = computePersonalLoanStats(
+        rec.personalLoan.balance,
+        rec.personalLoan.totalPaid,
+        document.getElementById('personalPaidCheck').checked,
+        rec.personalLoan.rate,
+        rec.personalLoan.initialPrincipal,
+        isBaseMonth
+      );
+      const perCost = pStats.monthInterest;
 
       document.getElementById('smgInterestCost').textContent = formatWon(smgCost);
-      document.getElementById('personalInterestCost').textContent = formatWon(perCost);
+      document.getElementById('personalInitialPrincipal').textContent = formatWon(pStats.initialPrincipal);
+      document.getElementById('personalRepaidPrincipal').textContent = formatWon(pStats.repaidPrincipal);
+      document.getElementById('personalPaidInterest').textContent = formatWon(pStats.paidInterest);
+      document.getElementById('personalRemainingBalance').textContent = formatWon(pStats.remainingBalance);
       document.getElementById('totalLoanInterestLabel').textContent = formatWon(smgCost + perCost);
 
       // 상단 요약 바
@@ -1080,7 +1146,6 @@
       const remEl = document.getElementById('summaryRemaining');
       remEl.textContent = formatWon(remaining);
       remEl.className = `text-xl sm:text-2xl font-bold tabular-nums ${remaining < 0 ? 'text-rose-300' : 'text-white'}`;
-
       // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린)
       const invRows = [
         { key: 'samsung', prefix: 'invSamsung' },
@@ -1161,8 +1226,7 @@
       // 2. 대출
       document.getElementById('smgBalance').value = formatNum(rec.smgLoan.balance);
       document.getElementById('smgRate').value = rec.smgLoan.rate;
-      document.getElementById('personalBalance').value = formatNum(rec.personalLoan.balance);
-      document.getElementById('personalRate').value = rec.personalLoan.rate;
+      document.getElementById('personalPaidCheck').checked = rec.personalLoan.paid;
 
       // 3. 카드값 (실제 월 번호 + 자동 연동)
       document.getElementById('cardCurrentLabel').textContent = `${currentMonth}월 카드값`;
@@ -1359,15 +1423,29 @@
 
     // 2. 대출 저장
     document.getElementById('saveLoansBtn').addEventListener('click', () => {
+      const rec = getRecord(currentYear, currentMonth);
       const smgLoan = {
         balance: parseNum(document.getElementById('smgBalance').value),
         rate: parseFloat(document.getElementById('smgRate').value) || 0
       };
       const personalLoan = {
-        balance: parseNum(document.getElementById('personalBalance').value),
-        rate: parseFloat(document.getElementById('personalRate').value) || 0
+        ...rec.personalLoan,
+        paid: document.getElementById('personalPaidCheck').checked
       };
       saveMonthPatch(currentYear, currentMonth, { smgLoan, personalLoan }, '대출 정보가 저장되었습니다.');
+    });
+
+    // 개인상환 200만원 상환 체크 즉시 반영 및 저장
+    document.getElementById('personalPaidCheck').addEventListener('change', () => {
+      const rec = getRecord(currentYear, currentMonth);
+      const isChecked = document.getElementById('personalPaidCheck').checked;
+      updateLiveCalculations();
+      saveMonthPatch(
+        currentYear,
+        currentMonth,
+        { personalLoan: { ...rec.personalLoan, paid: isChecked } },
+        isChecked ? `${currentMonth}월 개인상환 200만원이 반영되었습니다.` : `${currentMonth}월 개인상환 체크가 해제되었습니다.`
+      );
     });
 
     // 3. 카드값 저장
