@@ -306,25 +306,25 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">최초원금</label>
-                <div id="personalInitialPrincipal" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl flex items-center justify-end text-slate-700">
+                <div id="personalInitialPrincipal" class="w-full px-2 py-2 text-[11px] sm:text-xs font-bold tabular-nums bg-white border border-slate-200 rounded-xl flex items-center justify-end text-slate-700 whitespace-nowrap">
                   ₩200,000,000
                 </div>
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">상환한원금(누적)</label>
-                <div id="personalRepaidPrincipal" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-emerald-50 text-emerald-800 border border-emerald-200/70 rounded-xl flex items-center justify-end">
+                <div id="personalRepaidPrincipal" class="w-full px-2 py-2 text-[11px] sm:text-xs font-bold tabular-nums bg-emerald-50 text-emerald-800 border border-emerald-200/70 rounded-xl flex items-center justify-end whitespace-nowrap">
                   ₩0
                 </div>
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">지불한이자(누적)</label>
-                <div id="personalPaidInterest" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-rose-50 text-rose-700 border border-rose-200/70 rounded-xl flex items-center justify-end">
+                <div id="personalPaidInterest" class="w-full px-2 py-2 text-[11px] sm:text-xs font-bold tabular-nums bg-rose-50 text-rose-700 border border-rose-200/70 rounded-xl flex items-center justify-end whitespace-nowrap">
                   ₩0
                 </div>
               </div>
               <div>
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">상환필요한잔액</label>
-                <div id="personalRemainingBalance" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tabular-nums bg-navy-900 text-white border border-navy-900 rounded-xl flex items-center justify-end">
+                <div id="personalRemainingBalance" class="w-full px-2 py-2 text-[11px] sm:text-xs font-bold tabular-nums bg-navy-900 text-white border border-navy-900 rounded-xl flex items-center justify-end whitespace-nowrap">
                   ₩0
                 </div>
               </div>
@@ -951,7 +951,10 @@
         },
         personalLoan: {
           initialPrincipal: rec.personalLoan?.initialPrincipal !== undefined ? Number(rec.personalLoan.initialPrincipal) : DEFAULT_PERSONAL.initialPrincipal,
-          balance: rec.personalLoan?.balance !== undefined ? Number(rec.personalLoan.balance) : DEFAULT_PERSONAL.balance,
+          // 이전 저장 데이터로 인해 balance가 164,000,000 등으로 왜곡되었거나 totalPaid가 없을 때 기준값(174,459,418 / 36,000,000)으로 자동 보정
+          balance: (rec.personalLoan?.balance !== undefined && Number(rec.personalLoan.balance) > 0 && Number(rec.personalLoan.balance) !== 164000000)
+            ? Number(rec.personalLoan.balance)
+            : DEFAULT_PERSONAL.balance,
           rate: rec.personalLoan?.rate !== undefined ? Number(rec.personalLoan.rate) : DEFAULT_PERSONAL.rate,
           totalPaid: rec.personalLoan?.totalPaid !== undefined ? Number(rec.personalLoan.totalPaid) : DEFAULT_PERSONAL.totalPaid,
           paid: rec.personalLoan?.paid !== undefined
