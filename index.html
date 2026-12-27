@@ -463,77 +463,141 @@
         </div>
 
         <div class="p-5 space-y-4">
-          <!-- 연금투자 -->
+          <!-- 삼성증권 -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <div class="md:col-span-2">
                 <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
                   <span class="w-2.5 h-2.5 rounded-full bg-forest-800"></span>
-                  연금투자
+                  삼성증권
                 </span>
               </div>
               <div class="md:col-span-2">
-                <label for="invPensionDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
-                <input id="invPensionDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
+                <label for="invSamsungDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
+                <input id="invSamsungDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
               </div>
               <div class="md:col-span-2">
-                <label for="invPensionPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
-                <input id="invPensionPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+                <label for="invSamsungPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
+                <input id="invSamsungPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
               </div>
               <div class="md:col-span-2">
-                <label for="invPensionBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
-                <input id="invPensionBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+                <label for="invSamsungBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
+                <input id="invSamsungBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
               </div>
               <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익금</label>
-                <div id="invPensionProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
+                <div id="invSamsungProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
               </div>
               <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익률</label>
-                <div id="invPensionRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
+                <div id="invSamsungRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
               </div>
             </div>
           </div>
 
-          <!-- 개인투자 -->
+          <!-- 키움증권 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div class="md:col-span-2">
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
+                  <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                  키움증권
+                </span>
+              </div>
+              <div class="md:col-span-2">
+                <label for="invKiwoomDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
+                <input id="invKiwoomDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
+              </div>
+              <div class="md:col-span-2">
+                <label for="invKiwoomPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
+                <input id="invKiwoomPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+              </div>
+              <div class="md:col-span-2">
+                <label for="invKiwoomBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
+                <input id="invKiwoomBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익금</label>
+                <div id="invKiwoomProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익률</label>
+                <div id="invKiwoomRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 토스증권 -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <div class="md:col-span-2">
                 <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
                   <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-                  개인투자
+                  토스증권
                 </span>
               </div>
               <div class="md:col-span-2">
-                <label for="invPersonalDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
-                <input id="invPersonalDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
+                <label for="invTossDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
+                <input id="invTossDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
               </div>
               <div class="md:col-span-2">
-                <label for="invPersonalPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
-                <input id="invPersonalPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+                <label for="invTossPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
+                <input id="invTossPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
               </div>
               <div class="md:col-span-2">
-                <label for="invPersonalBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
-                <input id="invPersonalBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+                <label for="invTossBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
+                <input id="invTossBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
               </div>
               <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익금</label>
-                <div id="invPersonalProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
+                <div id="invTossProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
               </div>
               <div class="md:col-span-2">
                 <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익률</label>
-                <div id="invPersonalRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
+                <div id="invTossRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
               </div>
             </div>
           </div>
 
-          <!-- 곗돈 -->
+          <!-- 이혜린 -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+              <div class="md:col-span-2">
+                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
+                  <span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>
+                  이혜린
+                </span>
+              </div>
+              <div class="md:col-span-2">
+                <label for="invHyelinDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
+                <input id="invHyelinDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
+              </div>
+              <div class="md:col-span-2">
+                <label for="invHyelinPrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
+                <input id="invHyelinPrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+              </div>
+              <div class="md:col-span-2">
+                <label for="invHyelinBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
+                <input id="invHyelinBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익금</label>
+                <div id="invHyelinProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익률</label>
+                <div id="invHyelinRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 곗돈투자 -->
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
               <div class="md:col-span-2">
                 <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
                   <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  곗돈
+                  곗돈투자
                 </span>
               </div>
               <div class="md:col-span-2">
@@ -688,8 +752,8 @@
     // === 기본 초기값 (새마을금고 / 개인상환) ===
     const DEFAULT_SMG = { balance: 154490000, rate: 3.84 };
     const DEFAULT_PERSONAL = { balance: 174459418, rate: 3.69 };
-    const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v2';
-
+    const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v3';
+    const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin', 'gye'];
     // === 비밀번호(PIN 0627) 잠금 설정 ===
     const PASSCODE = '0627';
     const UNLOCK_STORAGE_KEY = 'couple_ledger_unlocked';
@@ -867,11 +931,14 @@
       const bonus = rec.bonus !== undefined ? Number(rec.bonus) : 0;
 
       const inv = rec.investments || {};
-      const makeInv = (item) => ({
-        date: item?.date || getTodayISO(),
-        principal: Number(item?.principal) || 0,
-        balance: item?.balance !== undefined ? Number(item.balance) : (Number(item?.principal) || 0) + (Number(item?.profit) || 0),
-      });
+      const makeInv = (item, fallbackItem) => {
+        const src = item || fallbackItem || {};
+        return {
+          date: src?.date || getTodayISO(),
+          principal: Number(src?.principal) || 0,
+          balance: src?.balance !== undefined ? Number(src.balance) : (Number(src?.principal) || 0) + (Number(src?.profit) || 0),
+        };
+      };
 
       return {
         salary,
@@ -889,11 +956,17 @@
           rate: rec.personalLoan?.rate !== undefined ? Number(rec.personalLoan.rate) : DEFAULT_PERSONAL.rate,
         },
         investments: {
-          pension: makeInv(inv.pension),
-          personal: makeInv(inv.personal),
+          samsung: makeInv(inv.samsung, inv.pension),
+          kiwoom: makeInv(inv.kiwoom),
+          toss: makeInv(inv.toss, inv.personal),
+          hyelin: makeInv(inv.hyelin),
           gye: makeInv(inv.gye),
         }
       };
+    }
+
+    function sumInvestmentBalances(investments) {
+      return INVESTMENT_KEYS.reduce((acc, k) => acc + (Number(investments?.[k]?.balance) || 0), 0);
     }
 
     function showToast(msg = '저장되었습니다.') {
@@ -1019,26 +1092,26 @@
 
       document.getElementById('summaryIncome').textContent = formatWon(totalIncome);
       document.getElementById('summaryExpense').textContent = formatWon(totalExpense);
-      const remEl = document.getElementById('summaryRemaining');
-      remEl.textContent = formatWon(remaining);
-      remEl.className = `text-xl sm:text-2xl font-bold tabular-nums ${remaining < 0 ? 'text-rose-300' : 'text-white'}`;
+      // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린, 곗돈투자)
+      const invRows = [
+        { key: 'samsung', prefix: 'invSamsung' },
+        { key: 'kiwoom', prefix: 'invKiwoom' },
+        { key: 'toss', prefix: 'invToss' },
+        { key: 'hyelin', prefix: 'invHyelin' },
+        { key: 'gye', prefix: 'invGye' },
+      ];
 
-      // 5. 투자 현황 실시간 계산
-      const p1 = parseNum(document.getElementById('invPensionPrincipal').value);
-      const b1 = parseNum(document.getElementById('invPensionBalance').value);
-      updateInvRowUI(p1, b1, 'invPensionProfit', 'invPensionRate');
-
-      const p2 = parseNum(document.getElementById('invPersonalPrincipal').value);
-      const b2 = parseNum(document.getElementById('invPersonalBalance').value);
-      updateInvRowUI(p2, b2, 'invPersonalProfit', 'invPersonalRate');
-
-      const p3 = parseNum(document.getElementById('invGyePrincipal').value);
-      const b3 = parseNum(document.getElementById('invGyeBalance').value);
-      updateInvRowUI(p3, b3, 'invGyeProfit', 'invGyeRate');
+      let sumP = 0;
+      let sumB = 0;
+      invRows.forEach(({ prefix }) => {
+        const p = parseNum(document.getElementById(`${prefix}Principal`).value);
+        const b = parseNum(document.getElementById(`${prefix}Balance`).value);
+        updateInvRowUI(p, b, `${prefix}Profit`, `${prefix}Rate`);
+        sumP += p;
+        sumB += b;
+      });
 
       // 투자 전체 합계
-      const sumP = p1 + p2 + p3;
-      const sumB = b1 + b2 + b3;
       const sumProfit = sumB - sumP;
       const sumRate = sumP > 0 ? ((sumProfit / sumP) * 100).toFixed(2) : '0.00';
       document.getElementById('invTotalPrincipal').textContent = formatWon(sumP);
@@ -1125,17 +1198,19 @@
 
       // 5. 투자 현황
       const inv = rec.investments;
-      document.getElementById('invPensionDate').value = inv.pension.date;
-      document.getElementById('invPensionPrincipal').value = inv.pension.principal ? formatNum(inv.pension.principal) : '';
-      document.getElementById('invPensionBalance').value = inv.pension.balance ? formatNum(inv.pension.balance) : '';
-
-      document.getElementById('invPersonalDate').value = inv.personal.date;
-      document.getElementById('invPersonalPrincipal').value = inv.personal.principal ? formatNum(inv.personal.principal) : '';
-      document.getElementById('invPersonalBalance').value = inv.personal.balance ? formatNum(inv.personal.balance) : '';
-
-      document.getElementById('invGyeDate').value = inv.gye.date;
-      document.getElementById('invGyePrincipal').value = inv.gye.principal ? formatNum(inv.gye.principal) : '';
-      document.getElementById('invGyeBalance').value = inv.gye.balance ? formatNum(inv.gye.balance) : '';
+      const invFields = [
+        { key: 'samsung', prefix: 'invSamsung' },
+        { key: 'kiwoom', prefix: 'invKiwoom' },
+        { key: 'toss', prefix: 'invToss' },
+        { key: 'hyelin', prefix: 'invHyelin' },
+        { key: 'gye', prefix: 'invGye' },
+      ];
+      invFields.forEach(({ key, prefix }) => {
+        const item = inv[key];
+        document.getElementById(`${prefix}Date`).value = item.date;
+        document.getElementById(`${prefix}Principal`).value = item.principal ? formatNum(item.principal) : '';
+        document.getElementById(`${prefix}Balance`).value = item.balance ? formatNum(item.balance) : '';
+      });
 
       updateLiveCalculations();
     }
@@ -1160,7 +1235,7 @@
         const interestSum = smgCost + perCost;
         const incomeSum = rec.salary + rec.bonus;
         const expenseSum = interestSum + rec.card + rec.cash;
-        const invBalanceSum = (rec.investments.pension.balance || 0) + (rec.investments.personal.balance || 0) + (rec.investments.gye.balance || 0);
+        const invBalanceSum = sumInvestmentBalances(rec.investments);
 
         totalSalary += rec.salary;
         totalBonus += rec.bonus;
@@ -1342,22 +1417,17 @@
 
     // 5. 투자 현황 저장
     document.getElementById('saveInvestmentsBtn').addEventListener('click', () => {
+      const readInv = (prefix) => ({
+        date: document.getElementById(`${prefix}Date`).value,
+        principal: parseNum(document.getElementById(`${prefix}Principal`).value),
+        balance: parseNum(document.getElementById(`${prefix}Balance`).value)
+      });
       const investments = {
-        pension: {
-          date: document.getElementById('invPensionDate').value,
-          principal: parseNum(document.getElementById('invPensionPrincipal').value),
-          balance: parseNum(document.getElementById('invPensionBalance').value)
-        },
-        personal: {
-          date: document.getElementById('invPersonalDate').value,
-          principal: parseNum(document.getElementById('invPersonalPrincipal').value),
-          balance: parseNum(document.getElementById('invPersonalBalance').value)
-        },
-        gye: {
-          date: document.getElementById('invGyeDate').value,
-          principal: parseNum(document.getElementById('invGyePrincipal').value),
-          balance: parseNum(document.getElementById('invGyeBalance').value)
-        }
+        samsung: readInv('invSamsung'),
+        kiwoom: readInv('invKiwoom'),
+        toss: readInv('invToss'),
+        hyelin: readInv('invHyelin'),
+        gye: readInv('invGye'),
       };
       saveMonthPatch(currentYear, currentMonth, { investments }, '투자 현황이 저장되었습니다.');
     });
