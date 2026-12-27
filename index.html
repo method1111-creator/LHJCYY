@@ -721,6 +721,7 @@
     const DEFAULT_SMG = { balance: 154490000, rate: 3.84 };
     const DEFAULT_PERSONAL = { balance: 174459418, rate: 3.69 };
     const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v3';
+    const LEGACY_BACKUP_KEYS = ['couple_ledger_monthly_records_v2', 'couple_ledger_monthly_records_v1', 'couple_ledger_monthly_records'];
     const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin'];
     // === 비밀번호(PIN 0627) 잠금 설정 ===
     const PASSCODE = '0627';
@@ -878,7 +879,19 @@
     function loadLocalBackup() {
       try {
         const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
-        if (raw) monthlyRecords = JSON.parse(raw);
+        if (raw) {
+          monthlyRecords = JSON.parse(raw);
+          return;
+        }
+        // 이전 버전 키가 있으면 자동으로 이어받기
+        for (const oldKey of LEGACY_BACKUP_KEYS) {
+          const oldRaw = localStorage.getItem(oldKey);
+          if (oldRaw) {
+            monthlyRecords = JSON.parse(oldRaw);
+            saveLocalBackup();
+            return;
+          }
+        }
       } catch (e) {
         console.warn('Local load error:', e);
       }
