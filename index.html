@@ -965,10 +965,15 @@
     async function initFirebase() {
       const statusEl = document.getElementById('syncStatus');
       try {
-        if (typeof __firebase_config === 'undefined') {
-          throw new Error('No firebase config');
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = {
+          apiKey: "AIzaSyAVR0GRnp1hcaxDZ32G2vCMyg0_UfSt9yE",
+          authDomain: "lhjcyy.firebaseapp.com",
+          projectId: "lhjcyy",
+          storageBucket: "lhjcyy.firebasestorage.app",
+          messagingSenderId: "688599124428",
+          appId: "1:688599124428:web:f389e1f4aa79ad8d28b569",
+          measurementId: "G-TNF5ZCWY0F"
+        };
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
