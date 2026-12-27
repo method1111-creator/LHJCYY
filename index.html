@@ -64,43 +64,42 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== [1. 비밀번호(PIN 0627) 잠금 화면 오버레이] ==================== -->
+  <!-- ==================== [1. 부부 이메일 로그인 잠금 화면 오버레이] ==================== -->
   <div id="lockScreen" class="fixed inset-0 z-50 bg-navy-900/95 backdrop-blur-md flex items-center justify-center p-4 transition-opacity duration-300">
-    <div id="lockCard" class="w-full max-w-xs bg-white rounded-3xl shadow-2xl p-6 sm:p-7 text-center border border-slate-200/80">
+    <div id="lockCard" class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 sm:p-7 text-center border border-slate-200/80">
       <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-forest-50 border border-emerald-900/15 flex items-center justify-center text-forest-800 shadow-inner">
-        <i data-lucide="lock" class="w-7 h-7"></i>
+        <i data-lucide="shield-check" class="w-7 h-7"></i>
       </div>
       <h2 class="text-lg font-extrabold text-navy-900 tracking-tight">우리 부부 가계부</h2>
-      <p class="text-xs text-slate-500 mt-1 mb-6">비밀번호 4자리를 입력하세요</p>
+      <p class="text-xs text-slate-500 mt-1 mb-5">등록된 부부 이메일로 로그인하세요</p>
 
-      <!-- 4자리 PIN 점 표시 -->
-      <div id="pinDots" class="flex items-center justify-center gap-3.5 mb-2">
-        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent transition-all duration-150"></span>
-        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent transition-all duration-150"></span>
-        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent transition-all duration-150"></span>
-        <span class="pin-dot w-3.5 h-3.5 rounded-full border-2 border-slate-300 bg-transparent transition-all duration-150"></span>
-      </div>
-
-      <!-- 오류 메시지 -->
-      <p id="pinError" class="h-5 text-xs font-semibold text-rose-600 mb-4 flex items-center justify-center"></p>
-
-      <!-- 숫자 키패드 -->
-      <div class="grid grid-cols-3 gap-2.5 select-none">
-        <button type="button" data-key="1" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">1</button>
-        <button type="button" data-key="2" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">2</button>
-        <button type="button" data-key="3" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">3</button>
-        <button type="button" data-key="4" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">4</button>
-        <button type="button" data-key="5" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">5</button>
-        <button type="button" data-key="6" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">6</button>
-        <button type="button" data-key="7" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">7</button>
-        <button type="button" data-key="8" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">8</button>
-        <button type="button" data-key="9" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">9</button>
-        <button type="button" id="pinClearBtn" class="h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-xs font-bold text-slate-600 transition">초기화</button>
-        <button type="button" data-key="0" class="pin-key h-14 rounded-2xl bg-slate-50 hover:bg-forest-50 active:scale-95 text-lg font-bold text-navy-900 border border-slate-200/80 transition">0</button>
-        <button type="button" id="pinBackspaceBtn" class="h-14 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 flex items-center justify-center transition" aria-label="지우기">
-          <i data-lucide="delete" class="w-5 h-5"></i>
+      <form id="loginForm" class="space-y-3 text-left">
+        <div>
+          <label for="loginEmail" class="block text-[11px] font-semibold text-slate-500 mb-1">이메일</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="example@gmail.com" class="w-full px-3.5 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-forest-800/25 focus:border-forest-800 transition" />
+        </div>
+        <div>
+          <label for="loginPassword" class="block text-[11px] font-semibold text-slate-500 mb-1">비밀번호</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="비밀번호 입력" class="w-full px-3.5 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-forest-800/25 focus:border-forest-800 transition" />
+        </div>
+        <p id="loginError" class="min-h-[18px] text-xs font-semibold text-rose-600 text-center"></p>
+        <button id="loginSubmitBtn" type="submit" class="w-full py-3 bg-forest-800 hover:bg-forest-900 text-white text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          로그인
         </button>
+      </form>
+      <div class="relative my-4">
+        <div class="absolute inset-0 flex items-center">
+          <div class="w-full border-t border-slate-200"></div>
+        </div>
+        <div class="relative flex justify-center text-[11px]">
+          <span class="bg-white px-2 text-slate-400">또는</span>
+        </div>
       </div>
+      <button id="googleLoginBtn" type="button" class="w-full py-2.5 bg-white hover:bg-slate-50 text-navy-900 text-sm font-bold rounded-xl border border-slate-300 shadow-sm transition flex items-center justify-center gap-2">
+        <i data-lucide="chrome" class="w-4 h-4 text-forest-800"></i>
+        Google 계정으로 계속하기
+      </button>
     </div>
   </div>
 
@@ -722,7 +721,7 @@
   <!-- Firebase & 앱 로직 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, setPersistence, browserLocalPersistence, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // === 기본 초기값 (새마을금고 / 개인상환) ===
@@ -740,102 +739,93 @@
     const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v3';
     const LEGACY_BACKUP_KEYS = ['couple_ledger_monthly_records_v2', 'couple_ledger_monthly_records_v1', 'couple_ledger_monthly_records'];
     const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin'];
-    // === 비밀번호(PIN 0627) 잠금 설정 ===
-    const PASSCODE = '0627';
-    const UNLOCK_STORAGE_KEY = 'couple_ledger_unlocked';
-    let enteredPin = '';
+    // === 허용된 부부 UID 목록 ===
+    const ALLOWED_UIDS = [
+      'aVO6bwSMHQXChtT2peXbIvm61Vj2',
+      'mounp3XaslYj99HY7s4HNUFVY7v2'
+    ];
+    let unsubscribeLedger = null;
 
-    function updatePinUI() {
-      const dots = document.querySelectorAll('#pinDots .pin-dot');
-      dots.forEach((dot, idx) => {
-        if (idx < enteredPin.length) {
-          dot.classList.add('bg-forest-800', 'border-forest-800', 'scale-110');
-          dot.classList.remove('bg-transparent', 'border-slate-300');
-        } else {
-          dot.classList.remove('bg-forest-800', 'border-forest-800', 'scale-110');
-          dot.classList.add('bg-transparent', 'border-slate-300');
-        }
-      });
-    }
-
-    function showLockScreen() {
-      enteredPin = '';
-      updatePinUI();
-      document.getElementById('pinError').textContent = '';
+    function showLockScreen(errMsg = '') {
+      const errEl = document.getElementById('loginError');
+      if (errEl) errEl.textContent = errMsg;
       const screen = document.getElementById('lockScreen');
       screen.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
-      sessionStorage.removeItem(UNLOCK_STORAGE_KEY);
     }
 
     function hideLockScreen() {
       const screen = document.getElementById('lockScreen');
       screen.classList.add('opacity-0', 'pointer-events-none');
       setTimeout(() => screen.classList.add('hidden'), 250);
-      sessionStorage.setItem(UNLOCK_STORAGE_KEY, 'true');
-    }
-
-    function handlePinDigit(digit) {
-      if (enteredPin.length >= 4) return;
-      enteredPin += digit;
-      document.getElementById('pinError').textContent = '';
-      updatePinUI();
-
-      if (enteredPin.length === 4) {
-        if (enteredPin === PASSCODE) {
-          setTimeout(hideLockScreen, 120);
-        } else {
-          const card = document.getElementById('lockCard');
-          document.getElementById('pinError').textContent = '비밀번호가 일치하지 않습니다';
-          card.classList.remove('animate-shake');
-          void card.offsetWidth;
-          card.classList.add('animate-shake');
-          setTimeout(() => {
-            enteredPin = '';
-            updatePinUI();
-          }, 420);
-        }
-      }
     }
 
     function initLockScreen() {
-      if (sessionStorage.getItem(UNLOCK_STORAGE_KEY) === 'true') {
-        document.getElementById('lockScreen').classList.add('hidden', 'opacity-0', 'pointer-events-none');
-      } else {
-        showLockScreen();
+      const form = document.getElementById('loginForm');
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = document.getElementById('loginEmail').value.trim();
+          const pw = document.getElementById('loginPassword').value;
+          const errEl = document.getElementById('loginError');
+          const btn = document.getElementById('loginSubmitBtn');
+          errEl.textContent = '';
+
+          if (!auth) {
+            errEl.textContent = '인증 서버 연결 중입니다. 잠시 후 다시 시도하세요.';
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = '로그인 중...';
+          try {
+            await setPersistence(auth, browserLocalPersistence);
+            await signInWithEmailAndPassword(auth, email, pw);
+          } catch (err) {
+            errEl.textContent = '이메일 또는 비밀번호가 일치하지 않습니다.';
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i> 로그인`;
+            if (window.lucide) lucide.createIcons();
+          }
+        });
       }
 
-      document.querySelectorAll('.pin-key').forEach(btn => {
-        btn.addEventListener('click', () => handlePinDigit(btn.dataset.key));
-      });
-      document.getElementById('pinClearBtn').addEventListener('click', () => {
-        enteredPin = '';
-        document.getElementById('pinError').textContent = '';
-        updatePinUI();
-      });
-      document.getElementById('pinBackspaceBtn').addEventListener('click', () => {
-        enteredPin = enteredPin.slice(0, -1);
-        document.getElementById('pinError').textContent = '';
-        updatePinUI();
-      });
+      const googleBtn = document.getElementById('googleLoginBtn');
+      if (googleBtn) {
+        googleBtn.addEventListener('click', async () => {
+          const errEl = document.getElementById('loginError');
+          errEl.textContent = '';
 
-      window.addEventListener('keydown', (e) => {
-        const screen = document.getElementById('lockScreen');
-        if (screen.classList.contains('hidden')) return;
-        if (/^[0-9]$/.test(e.key)) {
-          handlePinDigit(e.key);
-        } else if (e.key === 'Backspace') {
-          enteredPin = enteredPin.slice(0, -1);
-          document.getElementById('pinError').textContent = '';
-          updatePinUI();
-        } else if (e.key === 'Escape') {
-          enteredPin = '';
-          document.getElementById('pinError').textContent = '';
-          updatePinUI();
+          if (!auth) {
+            errEl.textContent = '인증 서버 연결 중입니다. 잠시 후 다시 시도하세요.';
+            return;
+          }
+
+          googleBtn.disabled = true;
+          googleBtn.textContent = 'Google 로그인 중...';
+          try {
+            await setPersistence(auth, browserLocalPersistence);
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({ prompt: 'select_account' });
+            await signInWithPopup(auth, provider);
+          } catch (err) {
+            errEl.textContent = 'Google 로그인에 실패했습니다. 다시 시도해 주세요.';
+          } finally {
+            googleBtn.disabled = false;
+            googleBtn.innerHTML = `<i data-lucide="chrome" class="w-4 h-4 text-forest-800"></i> Google 계정으로 계속하기`;
+            if (window.lucide) lucide.createIcons();
+          }
+        });
+      }
+
+      const handleLogout = async () => {
+        if (auth) {
+          await signOut(auth);
         }
-      });
-
-      document.getElementById('lockAppBtn').addEventListener('click', showLockScreen);
-      document.getElementById('lockAppBtnMobile').addEventListener('click', showLockScreen);
+        showLockScreen();
+      };
+      document.getElementById('lockAppBtn').addEventListener('click', handleLogout);
+      document.getElementById('lockAppBtnMobile').addEventListener('click', handleLogout);
     }
 
     // === 앱 상태 ===
@@ -1016,31 +1006,46 @@
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
         auth = getAuth(app);
+        await setPersistence(auth, browserLocalPersistence);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
+        onAuthStateChanged(auth, (user) => {
+          if (unsubscribeLedger) {
+            unsubscribeLedger();
+            unsubscribeLedger = null;
+          }
 
-        if (!currentUser) return;
+          if (!user) {
+            currentUser = null;
+            statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> 로그인 필요`;
+            showLockScreen();
+            return;
+          }
 
-        statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 실시간 공유 동기화 중`;
+          if (!ALLOWED_UIDS.includes(user.uid)) {
+            currentUser = null;
+            signOut(auth);
+            statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> 접근 권한 없음`;
+            showLockScreen('허용되지 않은 계정입니다.');
+            return;
+          }
 
-        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'monthly_ledger');
-        onSnapshot(colRef, (snapshot) => {
-          const nextMap = {};
-          snapshot.forEach(docSnap => {
-            nextMap[docSnap.id] = docSnap.data();
+          currentUser = user;
+          hideLockScreen();
+          statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 보안 실시간 동기화 중`;
+
+          const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'monthly_ledger');
+          unsubscribeLedger = onSnapshot(colRef, (snapshot) => {
+            const nextMap = {};
+            snapshot.forEach(docSnap => {
+              nextMap[docSnap.id] = docSnap.data();
+            });
+            monthlyRecords = nextMap;
+            saveLocalBackup();
+            renderCurrentView();
+          }, (err) => {
+            console.error('Firestore snapshot error:', err);
+            statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 오프라인 백업 모드`;
           });
-          monthlyRecords = nextMap;
-          saveLocalBackup();
-          renderCurrentView();
-        }, (err) => {
-          console.error('Firestore snapshot error:', err);
-          statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 오프라인 백업 모드`;
         });
       } catch (e) {
         statusEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> 로컬 저장 모드`;
