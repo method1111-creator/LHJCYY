@@ -1064,7 +1064,10 @@
 
       document.getElementById('summaryIncome').textContent = formatWon(totalIncome);
       document.getElementById('summaryExpense').textContent = formatWon(totalExpense);
-      // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린, 곗돈투자)
+      const remEl = document.getElementById('summaryRemaining');
+      remEl.textContent = formatWon(remaining);
+      remEl.className = `text-xl sm:text-2xl font-bold tabular-nums ${remaining < 0 ? 'text-rose-300' : 'text-white'}`;
+
       // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린)
       const invRows = [
         { key: 'samsung', prefix: 'invSamsung' },
