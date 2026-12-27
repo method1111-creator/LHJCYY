@@ -591,38 +591,6 @@
             </div>
           </div>
 
-          <!-- 곗돈투자 -->
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-              <div class="md:col-span-2">
-                <span class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-900">
-                  <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                  곗돈투자
-                </span>
-              </div>
-              <div class="md:col-span-2">
-                <label for="invGyeDate" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
-                <input id="invGyeDate" type="date" class="w-full px-2.5 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl" />
-              </div>
-              <div class="md:col-span-2">
-                <label for="invGyePrincipal" class="block text-[11px] font-semibold text-slate-500 mb-1">원금 (원)</label>
-                <input id="invGyePrincipal" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
-              </div>
-              <div class="md:col-span-2">
-                <label for="invGyeBalance" class="block text-[11px] font-semibold text-slate-500 mb-1">현재 잔액 (원)</label>
-                <input id="invGyeBalance" type="text" inputmode="numeric" placeholder="0" class="krw-input w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right" />
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익금</label>
-                <div id="invGyeProfit" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">₩0</div>
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-[11px] font-semibold text-slate-500 mb-1">수익률</label>
-                <div id="invGyeRate" class="w-full px-3 py-2 text-sm font-bold tabular-nums bg-white border border-slate-200 rounded-xl text-right text-slate-600">0.00%</div>
-              </div>
-            </div>
-          </div>
-
           <!-- 투자 합계 요약행 -->
           <div class="bg-navy-900 text-white rounded-2xl p-4">
             <div class="grid grid-cols-2 md:grid-cols-12 gap-3 items-center">
@@ -753,7 +721,7 @@
     const DEFAULT_SMG = { balance: 154490000, rate: 3.84 };
     const DEFAULT_PERSONAL = { balance: 174459418, rate: 3.69 };
     const LOCAL_BACKUP_KEY = 'couple_ledger_monthly_records_v3';
-    const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin', 'gye'];
+    const INVESTMENT_KEYS = ['samsung', 'kiwoom', 'toss', 'hyelin'];
     // === 비밀번호(PIN 0627) 잠금 설정 ===
     const PASSCODE = '0627';
     const UNLOCK_STORAGE_KEY = 'couple_ledger_unlocked';
@@ -960,7 +928,6 @@
           kiwoom: makeInv(inv.kiwoom),
           toss: makeInv(inv.toss, inv.personal),
           hyelin: makeInv(inv.hyelin),
-          gye: makeInv(inv.gye),
         }
       };
     }
@@ -1093,12 +1060,12 @@
       document.getElementById('summaryIncome').textContent = formatWon(totalIncome);
       document.getElementById('summaryExpense').textContent = formatWon(totalExpense);
       // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린, 곗돈투자)
+      // 5. 투자 현황 실시간 계산 (삼성증권, 키움증권, 토스증권, 이혜린)
       const invRows = [
         { key: 'samsung', prefix: 'invSamsung' },
         { key: 'kiwoom', prefix: 'invKiwoom' },
         { key: 'toss', prefix: 'invToss' },
         { key: 'hyelin', prefix: 'invHyelin' },
-        { key: 'gye', prefix: 'invGye' },
       ];
 
       let sumP = 0;
@@ -1203,7 +1170,6 @@
         { key: 'kiwoom', prefix: 'invKiwoom' },
         { key: 'toss', prefix: 'invToss' },
         { key: 'hyelin', prefix: 'invHyelin' },
-        { key: 'gye', prefix: 'invGye' },
       ];
       invFields.forEach(({ key, prefix }) => {
         const item = inv[key];
@@ -1427,7 +1393,6 @@
         kiwoom: readInv('invKiwoom'),
         toss: readInv('invToss'),
         hyelin: readInv('invHyelin'),
-        gye: readInv('invGye'),
       };
       saveMonthPatch(currentYear, currentMonth, { investments }, '투자 현황이 저장되었습니다.');
     });
